@@ -1,0 +1,21 @@
+{
+  "name": "live-pole",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Mandip Kumar",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run server\"  \"npm run client \"  ",
+    "client": "npm start --prefix client",
+    "server": "npm start --prefix server",
+    "build": "npm run build --prefix client",
+    "start:prod": "npm run build && npm start --prefix server",
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.3",
+    "react-router-dom": "^7.18.1"
+  }
+}
