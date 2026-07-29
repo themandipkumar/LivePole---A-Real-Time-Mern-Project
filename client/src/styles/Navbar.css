@@ -1,0 +1,114 @@
+.navbar {
+  position: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: bolder;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  transition: opacity var(--transition);
+  gap: 0;
+}
+
+.nav-accent {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-logo:hover {
+  opacity: 0.8;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 8px rgba(108, 99, 255, 0.8));
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    fliter: drop-shadow(0 0 6px rgba(108, 99, 255, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(108, 99, 255, 1));
+  }
+}
+
+.nav-link {
+  transition:
+    color var(--transition),
+    background var(--transition);
+  margin: 12px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.nav-link-cta {
+  background: var(--accent);
+  border-radius: 10%;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  padding: 9px 20px;
+  box-shadow: 0 0 20px var(--accent-glow);
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.nav-link-cta:hover {
+  background: var(--accent-light) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 24px rgba(108, 99, 255, 0.5);
+}
+
+.nav-link-cta.active {
+  background: var(--accent-dark) !important;
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 0 16px;
+  }
+  .navbar-logo {
+    font-size: 1.2rem;
+  }
+  .nav-link:not(.nav-link-cta) {
+    display: none;
+  }
+}
