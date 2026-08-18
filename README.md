@@ -237,6 +237,13 @@ Contributions are welcome!
 
 ---
 
+## Future Improvements
+
+- User authentication with JWT
+- User-specific poll management
+- Role-based authorization
+- Poll analytics dashboard
+
 ## 👨‍💻 Author
 
 **Mandip Kumar**
