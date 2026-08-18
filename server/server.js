@@ -12,20 +12,31 @@ connectDB();
 
 const app = express();
 const httpServer = http.createServer(app);
-
 const isProduction = process.env.NODE_ENV === 'production';
 
 //Sockets CORS
+// const io = new Server(httpServer, {
+//   cors: {
+//     origin: isProduction ? false : "http://localhost:3000",
+//     methods: ["GET", "POST"],
+//   },
+// });
+
 const io = new Server(httpServer, {
   cors: {
-    origin: isProduction ? false : "http://localhost:3000",
+    origin: "http://localhost:3000",
     methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 
 //MIDDLEWARE
 app.use(express.json());
-app.use(cors({ origin: isProduction ? false : "http://localhost:3000", methods: ["GET", "POST"] }));
+// app.use(cors({ origin: isProduction ? false : "http://localhost:3000", methods: ["GET", "POST"] }));
+app.use(cors({
+  origin: "http://localhost:3000",
+  credentials: true,
+}));
 
 //REST API ROUTES
 app.use("/api/polls", pollRoutes);
@@ -65,10 +76,12 @@ io.on("connection", (socket) => {
       if (!poll) return;
 
       if (optionIndex < 0 || optionIndex >= poll.options.length) return;
-
+      console.log("Before:", poll.options);
       poll.options[optionIndex].votes += 1;
       poll.totalVotes += 1;
+      console.log("After:", poll.options);
       await poll.save();
+      console.log("Saved Successfully");
 
       //BroadCast udated poll to all clients in the room
       io.to(pollId).emit("pollUpdated", poll);
